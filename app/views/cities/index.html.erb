@@ -1,0 +1,36 @@
+<h1>Canadian Cities</h1>
+
+<p>Browse restaurant information from major Canadian cities</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>City Name</th>
+      <th>Province</th>
+      <th>Population</th>
+      <th>Number of Restaurants</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @cities.each do |city| %>
+      <tr>
+        <td><strong><%= city.name %></strong></td>
+        <td><%= city.province %></td>
+        <td><%= number_with_delimiter(city.population) %></td>
+        <td><%= city.restaurants.count %></td>
+        <td>
+          <%= link_to 'View Details', city_path(city), class: 'btn' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div style="text-align: center; margin-top: 20px;">
+  <%= paginate @cities %>
+</div>
+
+<p style="margin-top: 20px;">
+  <strong>Total: <%= @cities.total_count %> cities</strong>
+</p>

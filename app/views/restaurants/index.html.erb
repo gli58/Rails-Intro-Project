@@ -1,0 +1,62 @@
+<h1>Restaurant List</h1>
+
+<div class="search-box">
+  <%= form_with(url: search_restaurants_path, method: :get, local: true) do |f| %>
+    <%= f.text_field :query,
+                     placeholder: "Search by restaurant name or cuisine...",
+                     value: params[:query],
+                     style: "padding: 10px; width: 50%; border: 1px solid #ddd; border-radius: 4px;" %>
+
+    <%= f.select :city_id,
+                 options_from_collection_for_select(City.order(:name), :id, :name, params[:city_id]),
+                 { include_blank: "All Cities" },
+                 { style: "padding: 10px; border: 1px solid #ddd; border-radius: 4px; margin-left: 10px;" } %>
+
+    <%= f.submit "Search" %>
+  <% end %>
+</div>
+
+<% if @restaurants.any? %>
+  <p>Found <strong><%= @restaurants.total_count %></strong> restaurants
+     <% if params[:city_id].present? %>
+       in <%= City.find(params[:city_id]).name %>
+     <% end %>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Restaurant Name</th>
+        <th>City</th>
+        <th>Cuisine</th>
+        <th>Rating</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @restaurants.each do |restaurant| %>
+        <tr>
+          <td><strong><%= restaurant.name %></strong></td>
+          <td><%= link_to restaurant.city.name, city_path(restaurant.city) %></td>
+          <td><%= restaurant.cuisine %></td>
+          <td class="rating">
+            <% if restaurant.rating %>
+              <%= sprintf("%.1f", restaurant.rating) %> ⭐
+            <% else %>
+              No rating yet
+            <% end %>
+          </td>
+          <td>
+            <%= link_to 'View Details', restaurant_path(restaurant), class: 'btn' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <%= paginate @restaurants %>
+  </div>
+<% else %>
+  <p>No restaurants found matching your search</p>
+<% end %>

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  city: one
+  cuisine: MyString
+  rating: 9.99
+  address: MyString
+
+two:
+  name: MyString
+  city: two
+  cuisine: MyString
+  rating: 9.99
+  address: MyString

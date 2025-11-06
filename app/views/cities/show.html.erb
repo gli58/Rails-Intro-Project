@@ -1,0 +1,53 @@
+<h1><%= @city.name %>, <%= @city.province %></h1>
+
+<div class="card">
+  <% if @city.population %>
+    <p><strong>Population:</strong> <%= number_with_delimiter(@city.population) %></p>
+  <% end %>
+  <p><strong>Number of Restaurants:</strong> <%= @city.restaurants.count %></p>
+</div>
+
+<h2>Restaurants in this City</h2>
+
+<% if @restaurants.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Restaurant Name</th>
+        <th>Cuisine</th>
+        <th>Rating</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @restaurants.each do |restaurant| %>
+        <tr>
+          <td><strong><%= restaurant.name %></strong></td>
+          <td><%= restaurant.cuisine %></td>
+          <td class="rating">
+            <% if restaurant.rating %>
+              <%= sprintf("%.1f", restaurant.rating) %> ⭐
+            <% else %>
+              No rating yet
+            <% end %>
+          </td>
+          <td><%= restaurant.address %></td>
+          <td>
+            <%= link_to 'View Details', restaurant_path(restaurant), class: 'btn' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <%= paginate @restaurants %>
+  </div>
+<% else %>
+  <p>No restaurants found in this city</p>
+<% end %>
+
+<p style="margin-top: 20px;">
+  <%= link_to '← Back to City List', root_path, class: 'btn' %>
+</p>

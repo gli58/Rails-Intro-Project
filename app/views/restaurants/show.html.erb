@@ -1,0 +1,33 @@
+<h1><%= @restaurant.name %></h1>
+
+<div class="card">
+  <p><strong>City:</strong> <%= link_to @restaurant.city.name, city_path(@restaurant.city) %></p>
+  <p><strong>Cuisine:</strong> <%= @restaurant.cuisine %></p>
+  <% if @restaurant.rating %>
+    <p><strong>Rating:</strong> <span class="rating"><%= sprintf("%.1f", @restaurant.rating) %> ⭐</span></p>
+  <% end %>
+  <p><strong>Address:</strong> <%= @restaurant.address %></p>
+  <p><strong>Number of Reviews:</strong> <%= @restaurant.reviews.count %></p>
+</div>
+
+<h2>Customer Reviews</h2>
+
+<% if @reviews.any? %>
+  <% @reviews.each do |review| %>
+    <div class="review">
+      <p><strong><%= review.reviewer_name %></strong> -
+         <span class="rating"><%= review.rating %> ⭐</span></p>
+      <p><%= review.comment %></p>
+    </div>
+  <% end %>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <%= paginate @reviews %>
+  </div>
+<% else %>
+  <p>No reviews yet</p>
+<% end %>
+
+<p style="margin-top: 20px;">
+  <%= link_to '← Back to Restaurant List', restaurants_path, class: 'btn' %>
+</p>

@@ -1,0 +1,46 @@
+<h1>About This Project</h1>
+
+<div class="card">
+  <h2>Project Overview</h2>
+  <p>This project is a Canadian Restaurant Information Management System that displays restaurant data from major cities across Canada.</p>
+
+  <h2>Data Sources</h2>
+  <ul style="margin-left: 20px; margin-top: 10px;">
+    <li><strong>City Data:</strong> From a CSV file (cities.csv) containing population information of major Canadian cities</li>
+    <li><strong>Restaurant Data:</strong> From a CSV file (restaurants.csv) containing information on well-known restaurants in each city</li>
+    <li><strong>Review Data:</strong> Simulated review data generated using the Faker gem</li>
+  </ul>
+
+  <h2>Database Structure</h2>
+  <p>This project uses three main database tables:</p>
+  <ul style="margin-left: 20px; margin-top: 10px;">
+    <li><strong>Cities:</strong> Stores city information (name, province, population)</li>
+    <li><strong>Restaurants:</strong> Stores restaurant information (name, cuisine, rating, address, city association)</li>
+    <li><strong>Reviews:</strong> Stores user reviews (rating, content, reviewer name, restaurant association)</li>
+  </ul>
+
+  <h2>Data Relationships</h2>
+  <ul style="margin-left: 20px; margin-top: 10px;">
+    <li>One city can have many restaurants (one-to-many relationship)</li>
+    <li>One restaurant can have many reviews (one-to-many relationship)</li>
+  </ul>
+
+  <h2>Key Features</h2>
+  <ul style="margin-left: 20px; margin-top: 10px;">
+    <li>Browse all cities and restaurants</li>
+    <li>View detailed restaurant information and user reviews</li>
+    <li>Search by restaurant name or cuisine</li>
+    <li>View all restaurants in a specific city</li>
+  </ul>
+
+  <h2>Technology Stack</h2>
+  <ul style="margin-left: 20px; margin-top: 10px;">
+    <li>Ruby on Rails 7.0</li>
+    <li>SQLite Database</li>
+    <li>Faker gem (for generating fake data)</li>
+  </ul>
+</div>
+
+<p style="margin-top: 20px;">
+  <%= link_to '← Back to Home', root_path, class: 'btn' %>
+</p>
